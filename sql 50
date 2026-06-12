@@ -1,0 +1,11 @@
+SELECT
+    DATE_FORMAT(data_transacao, '%Y-%m') AS mes,
+    pais,
+    COUNT(*) AS contagem_de_transacoes,
+    SUM(CASE WHEN estado = 'aprovado' THEN 1 ELSE 0 END) AS contagem_aprovada,
+    SUM(valor) AS valor_total_de_transacoes,
+    SUM(CASE WHEN estado = 'aprovado' THEN valor ELSE 0 END) AS valor_total_aprovado
+FROM transacoes
+GROUP BY
+    DATE_FORMAT(data_transacao, '%Y-%m'),
+    pais;
